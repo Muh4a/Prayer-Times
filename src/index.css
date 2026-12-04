@@ -1,0 +1,35 @@
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Noto+Sans+Arabic:wght@100..900&display=swap");
+
+:root {
+  --background-principal: #f6f8fe;
+  --cartes-et-surfaces: #ffffff;
+  --bleu-principal: #347fe5;
+  --bleu-principal-dark: #2868c0;
+  --bleu-clair: #e4eefd;
+  --texte-principal: #172b4d;
+  --texte-secondaire: #64748b;
+
+  --fajr: #fbbf24;
+  --chourouk: #f5ad35;
+  --asr: #347fe5;
+  --maghrib: #f97316;
+  --isha: #7c5ac7;
+
+  --contours-des-cartes-et-separateurs: #dce7f8;
+  --illustrations-et-elements-decoratifs: #b8cdeb;
+
+  --font-fr: "Manrope", sans-serif;
+  --font-ar: "Noto Sans Arabic", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0px;
+}
+
+body {
+  font-family: "Manrope", sans-serif;
+  background: var(--background-principal);
+  margin: 10px 20px 0px 20px;
+}

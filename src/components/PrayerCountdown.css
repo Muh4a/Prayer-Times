@@ -1,0 +1,43 @@
+.prayer-countdown-card {
+  background-image:
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
+    url("../../public/Images/Arriere_plan_mosquee.jpg");
+  background-size: cover;
+  background-position: center;
+  border-radius: 24px;
+  height: 200px;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 16px rgba(40, 80, 140, 0.06);
+}
+
+.prayer-countdown-container {
+  display: grid;
+  place-items: center;
+  text-align: center;
+  grid-template-rows: 1fr 1fr 1fr;
+  color: white;
+}
+.mosquee-icon img {
+  justify-self: start;
+  height: 50px;
+  width: 70px;
+}
+
+.countdown {
+  background-color: #24282e6e;
+  padding: 10px 30px 10px 30px;
+  border-radius: 50px;
+  display: flex;
+  text-align: center;
+  justify-content: center;
+  gap: 15px;
+  font-size: 30px;
+  font-weight: 600;
+}
+.countdown p {
+  justify-self: center;
+}
+.countdown svg {
+  justify-self: end;
+  font-size: 25px;
+}

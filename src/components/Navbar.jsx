@@ -1,7 +1,7 @@
 import React from "react";
 import "./Navbar.css";
 import { MapPin } from "iconoir-react";
-import { Settings } from "iconoir-react";
+import { Calendar } from "iconoir-react";
 
 function Navbar() {
   const dateFormatee = new Date().toLocaleDateString("fr-FR", {
@@ -21,18 +21,23 @@ function Navbar() {
             </div>
 
             <div className="location-text">
-              <p>Position</p>
-              <p>Souidania, Alger</p>
+              <p className="location-position-text">Position</p>
+              <p className="location-position">Souidania, Alger</p>
             </div>
           </div>
 
           <div className="date">
-            <p>Date hégirienne : 22 Joumada ath-thania 1448</p>
-            <p>Date grégorienne : {dateMajuscule}</p>
+            <p className="date-line">
+              <Calendar /> Date hégirienne : 22 Joumada ath-thania 1448
+            </p>
+            <p className="date-line">
+              <Calendar /> Date grégorienne : {dateMajuscule}
+            </p>
           </div>
 
           <div className="langue">
-            <Settings />
+            <button className="langue-btn active">FR</button>
+            <button className="langue-btn">ع</button>
           </div>
         </div>
       </nav>
