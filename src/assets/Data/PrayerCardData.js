@@ -1,39 +1,39 @@
 const PrayerCardData = [
   {
     id: 1,
-    icon: "/public/Images/moon.png",
+    icon: "/Images/moon.png",
     nom: "Fajr",
-    heure: "06:11",
+    heure: "00:00",
   },
   {
     id: 2,
-    icon: "/public/Images/sunrise.png",
+    icon: "/Images/sunrise.png",
     nom: "Chourouk",
-    heure: "07:44",
+    heure: "00:00",
   },
   {
     id: 3,
-    icon: "/public/Images/contrast.png",
+    icon: "/Images/contrast.png",
     nom: "Dhuhr",
-    heure: "12:39",
+    heure: "00:00",
   },
   {
     id: 4,
-    icon: "/public/Images/sun.png",
+    icon: "/Images/sun.png",
     nom: "Asr",
-    heure: "15:13",
+    heure: "00:00",
   },
   {
     id: 5,
     icon: "/public/Images/sunset.png",
     nom: "Maghrib",
-    heure: "17:31",
+    heure: "00:00",
   },
   {
     id: 6,
-    icon: "/public/Images/moon.png",
+    icon: "/Images/moon.png",
     nom: "Isha",
-    heure: "18:58",
+    heure: "00:00",
   },
 ];
 

@@ -1,7 +1,8 @@
-import React, { useEffect, useState } from "react";
+import React from "react";
+import PrayersList from "./PrayersList";
 
-function PrayerTimes() {
-  return <div></div>;
+function PrayerTimes({ horaires }) {
+  return <PrayersList horaires={horaires} />;
 }
 
 export default PrayerTimes;

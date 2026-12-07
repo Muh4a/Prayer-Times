@@ -1,14 +1,20 @@
 import React from "react";
 import PrayerCard from "./PrayerCard";
-import prayerData from "../assets/Data/PrayerCardData";
-import { Container, Col, Row } from "react-bootstrap";
+import PrayerCardData from "../assets/Data/PrayerCardData";
 import "./PrayersList.css";
 
-function PrayersList() {
+function PrayersList({ horaires }) {
+  const cartes = PrayerCardData.map((elt) => ({
+    ...elt,
+    heure: horaires
+      ? horaires[elt.nom === "Chourouk" ? "Sunrise" : elt.nom]
+      : "--:--",
+  }));
+
   return (
     <div className="prayers-list">
-      {prayerData.map((elt) => (
-        <PrayerCard key={elt.nom} {...elt} />
+      {cartes.map((elt) => (
+        <PrayerCard key={elt.id} {...elt} />
       ))}
     </div>
   );

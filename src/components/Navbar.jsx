@@ -3,7 +3,7 @@ import "./Navbar.css";
 import { MapPin } from "iconoir-react";
 import { Calendar } from "iconoir-react";
 
-function Navbar() {
+function Navbar({ dateHijri }) {
   const dateFormatee = new Date().toLocaleDateString("fr-FR", {
     day: "numeric",
     month: "long",
@@ -11,6 +11,10 @@ function Navbar() {
   });
   const dateMajuscule =
     dateFormatee.charAt(0).toUpperCase() + dateFormatee.slice(1);
+
+  const dateHijriFormatee = dateHijri
+    ? dateHijri.day + " " + dateHijri.month.en + " " + dateHijri.year
+    : "Chargement...";
   return (
     <>
       <nav className="navbar">
@@ -28,7 +32,7 @@ function Navbar() {
 
           <div className="date">
             <p className="date-line">
-              <Calendar /> Date hégirienne : 22 Joumada ath-thania 1448
+              <Calendar /> Date hégirienne : {dateHijriFormatee}
             </p>
             <p className="date-line">
               <Calendar /> Date grégorienne : {dateMajuscule}
