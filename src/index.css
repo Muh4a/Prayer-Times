@@ -1,12 +1,12 @@
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Noto+Sans+Arabic:wght@100..900&display=swap");
 
-
 :root {
-  --background-principal: #f6f8fe;
+  /* --background-principal: #f7f8ff; */
+  --background-principal: #b2c3d56a;
   --cartes-et-surfaces: #ffffff;
   --bleu-principal: #347fe5;
   --bleu-principal-dark: #2868c0;
-  --bleu-clair: #e4eefd;
+  --bleu-clair: #ebf3ff;
   --texte-principal: #172b4d;
   --texte-secondaire: #64748b;
 

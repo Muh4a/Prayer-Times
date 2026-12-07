@@ -1,24 +1,24 @@
 import React, { useState, useEffect } from "react";
-import "./PrayerCountdown.css";
+import "./NextPrayer.css";
 import { Clock } from "iconoir-react";
 
-function PrayerCountdown({ horaires }) {
+function NextPrayer({ horaires }) {
   const nomsPrieres = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
-  const [compteur, setCompteur] = useState("00:00:00");
+  const [heureActuelle, setHeureActuelle] = useState("");
 
   useEffect(() => {
     const intervalle = setInterval(() => {
-      const heureActuelle = new Date();
-      const h = heureActuelle.getHours();
-      const m = heureActuelle.getMinutes();
-      const s = heureActuelle.getSeconds();
+      const heure = new Date();
+      const h = heure.getHours();
+      const m = heure.getMinutes();
+      const s = heure.getSeconds();
       const heureActuelleFormatee =
         String(h).padStart(2, "0") +
         ":" +
         String(m).padStart(2, "0") +
         ":" +
         String(s).padStart(2, "0");
-      console.log(heureActuelleFormatee);
+      setHeureActuelle(heureActuelleFormatee);
     }, 1000);
 
     return () => {
@@ -28,8 +28,8 @@ function PrayerCountdown({ horaires }) {
 
   return (
     <>
-      <div className="prayer-countdown-card">
-        <div className="prayer-countdown-container">
+      <div className="next-prayer-card">
+        <div className="next-prayer-container">
           <div className="mosquee-icon">
             <img
               src="/Images/Mosquée bleue minimaliste sous croissant crescent.png"
@@ -40,9 +40,9 @@ function PrayerCountdown({ horaires }) {
             <p>Prochaine prière :</p>
             <h3>Test</h3>
           </div>
-          <div className="countdown">
+          <div className="live-time">
             <Clock />
-            <p>{compteur}</p>
+            <p>{heureActuelle}</p>
           </div>
         </div>
       </div>
@@ -50,4 +50,4 @@ function PrayerCountdown({ horaires }) {
   );
 }
 
-export default PrayerCountdown;
+export default NextPrayer;

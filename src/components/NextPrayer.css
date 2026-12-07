@@ -1,4 +1,4 @@
-.prayer-countdown-card {
+.next-prayer-card {
   background-image:
     linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)),
     url("/Images/Arriere_plan_mosquee.jpg");
@@ -11,7 +11,7 @@
   padding: 20px 0px 200px 0px;
 }
 
-.prayer-countdown-container {
+.next-prayer-container {
   height: 100%;
   display: grid;
   place-items: center;
@@ -41,7 +41,7 @@
   margin: 0;
 }
 
-.countdown {
+.live-time {
   background-color: #24282e6e;
   padding: 10px 30px 10px 30px;
   border-radius: 50px;
@@ -52,10 +52,10 @@
   font-size: 30px;
   font-weight: 600;
 }
-.countdown p {
+.live-time p {
   justify-self: center;
 }
-.countdown svg {
+.live-time svg {
   justify-self: end;
   font-size: 25px;
 }

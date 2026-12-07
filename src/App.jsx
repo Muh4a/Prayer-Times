@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
-import PrayerCountdown from "./components/PrayerCountdown";
 import PrayerTimes from "./components/PrayerTimes";
+import NextPrayer from "./components/NextPrayer";
 
 function App() {
   const [horaires, setHoraires] = useState(null);
@@ -42,8 +42,8 @@ function App() {
 
   return (
     <>
-      <Navbar dateHijri={dateHijri} dateGreg={dateGreg}/>
-      <PrayerCountdown horaires={horaires} />
+      <Navbar dateHijri={dateHijri} dateGreg={dateGreg} />
+      <NextPrayer horaires={horaires} />
       <PrayerTimes horaires={horaires} />
     </>
   );
