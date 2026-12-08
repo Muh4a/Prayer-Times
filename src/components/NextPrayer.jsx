@@ -30,12 +30,12 @@ function NextPrayer({ horaires }) {
     <>
       <div className="next-prayer-card">
         <div className="next-prayer-container">
-          <div className="mosquee-icon">
+          {/* <div className="mosquee-icon">
             <img
               src="/Images/Mosquée bleue minimaliste sous croissant crescent.png"
               alt=""
             />
-          </div>
+          </div> */}
           <div className="next-prayer">
             <p>Prochaine prière :</p>
             <h3>Test</h3>

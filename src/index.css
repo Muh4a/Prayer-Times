@@ -34,3 +34,27 @@ body {
   background: var(--background-principal);
   margin: 10px 20px 0px 20px;
 }
+
+@media screen and (max-width: 600px) {
+  body {
+    margin: 10px 12px 0;
+  }
+}
+
+@media screen and (max-width: 600px) {
+  .live-time {
+    font-size: 22px;
+    padding: 8px 16px;
+    gap: 10px;
+    max-width: 100%;
+    align-items: center;
+  }
+
+  .next-prayer p {
+    font-size: 20px;
+  }
+
+  .next-prayer h3 {
+    font-size: 32px;
+  }
+}

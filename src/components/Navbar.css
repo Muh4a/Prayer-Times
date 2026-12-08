@@ -71,3 +71,66 @@
   background-color: white;
   color: #2563eb;
 }
+
+/* Responsive - Mobile */
+@media screen and (max-width: 600px) {
+  .navbar {
+    height: auto;
+    padding: 15px;
+  }
+
+  .navbar-container {
+    grid-template-columns: 1fr auto;
+    grid-template-areas:
+      "location langue"
+      "date date";
+    row-gap: 15px;
+    column-gap: 8px;
+  }
+
+  .location {
+    grid-area: location;
+    min-width: 0;
+    gap: 8px;
+  }
+
+  .location-icon {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+  }
+
+  .location-position-text {
+    font-size: 12px;
+  }
+
+  .location-position {
+    font-size: 14px;
+  }
+
+  .langue {
+    grid-area: langue;
+  }
+
+  .date {
+    grid-area: date;
+    width: 100%;
+    justify-self: stretch;
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  .date-line {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+  }
+
+  .date svg {
+    width: 14px;
+    height: 14px;
+    flex-shrink: 0;
+  }
+}
