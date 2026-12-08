@@ -1,16 +1,94 @@
-# React + Vite
+# 🕌 Temps de prières
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Application web permettant de consulter les horaires des cinq prières quotidiennes (Fajr, Dhuhr, Asr, Maghrib et Isha) en fonction de sa localisation.
 
-Currently, two official plugins are available:
+Le projet est développé avec React et Vite dans le cadre d'un exercice pratique visant à mettre en œuvre les concepts du développement front-end, notamment les composants React, les hooks et la consommation d'API.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## ✨ Fonctionnalités
 
-## React Compiler
+- Affichage des horaires des cinq prières quotidiennes.
+- Affichage de la date grégorienne et hégirienne.
+- Affichage du prochain temps de prière.
+- Affichage de l'heure en temps réel.
+- Affichage de la localisation sélectionnée.
+- Interface utilisateur responsive.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## 🛠️ Technologies utilisées
 
-## Expanding the ESLint configuration
+- **React** – Développement de l'interface utilisateur.
+- **Vite** – Environnement de développement et outil de build.
+- **JavaScript (ES6+)** – Logique de l'application.
+- **Bootstrap** – Mise en forme et responsive design.
+- **CSS3** – Personnalisation des styles.
+- **Iconoir React** – Bibliothèque d'icônes.
+- **AlAdhan API** – Récupération des horaires de prières.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## 🚀 Installation et lancement
+
+### Prérequis
+
+- [Node.js](https://nodejs.org/)
+- npm (installé avec Node.js)
+- Git (facultatif)
+
+### 1. Cloner le dépôt
+
+```bash
+git clone <URL_DU_DEPOT>
+```
+
+### 2. Accéder au dossier du projet
+
+```bash
+cd muh4a-prayer-times
+```
+
+### 3. Installer les dépendances
+
+```bash
+npm install
+```
+
+### 4. Lancer le serveur de développement
+
+```bash
+npm run dev
+```
+
+L'application sera accessible à l'adresse indiquée dans le terminal, généralement :
+
+http://localhost:5173
+
+## 📁 Structure du projet
+
+```text
+muh4a-prayer-times/
+├── public/
+│   └── Images/
+├── src/
+│   ├── components/
+│   │   ├── Navbar/
+│   │   ├── PrayerCard/
+│   │   └── ...
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── ...
+├── index.html
+├── package.json
+├── vite.config.js
+└── README.md
+```
+
+## 🌐 API
+
+Les horaires de prières sont récupérés à partir de l'API **AlAdhan**.
+
+Documentation officielle : https://aladhan.com/prayer-times-api
+
+## 📌 État du projet
+
+Projet en cours de développement. De nouvelles fonctionnalités et améliorations pourront être ajoutées progressivement.
+
+## 👨‍💻 Auteur
+
+Développé dans le cadre d'un projet d'apprentissage du développement web avec React.
