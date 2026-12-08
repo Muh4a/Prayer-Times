@@ -21,7 +21,7 @@ const PrayerCardData = [
   },
   {
     id: 5,
-    icon: "/public/Images/sunset.png",
+    icon: "/Images/sunset.png",
     nom: "Maghrib",
   },
   {
