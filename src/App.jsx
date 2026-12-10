@@ -33,12 +33,12 @@ function App() {
       setHoraires(donnees.data.timings);
       setDateHijri(donnees.data.date.hijri);
       setDateGreg(donnees.data.date.gregorian);
+
     } catch (erreur) {
       console.error("Une erreur est survenue :", erreur);
       setErreur(true);
     }
   }
-
   useEffect(() => {
     recupererDonnees();
   }, []);

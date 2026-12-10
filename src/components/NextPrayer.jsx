@@ -3,16 +3,29 @@ import "./NextPrayer.css";
 import { Clock } from "iconoir-react";
 
 function NextPrayer({ horaires }) {
+  let heure = new Date();
+  let h = heure.getHours();
+  let m = heure.getMinutes();
+  let s = heure.getSeconds();
+  let heureActuelleFormatee =
+    String(h).padStart(2, "0") +
+    ":" +
+    String(m).padStart(2, "0") +
+    ":" +
+    String(s).padStart(2, "0");
+  const [heureActuelle, setHeureActuelle] = useState(heureActuelleFormatee);
+  const [minutesActuelle, setMinutesActuelle] = useState(h * 60 + m);
   const nomsPrieres = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
-  const [heureActuelle, setHeureActuelle] = useState("");
+  let heuresPrieres = [];
 
   useEffect(() => {
     const intervalle = setInterval(() => {
-      const heure = new Date();
-      const h = heure.getHours();
-      const m = heure.getMinutes();
-      const s = heure.getSeconds();
-      const heureActuelleFormatee =
+      heure = new Date();
+      h = heure.getHours();
+      m = heure.getMinutes();
+      s = heure.getSeconds();
+      setMinutesActuelle(h * 60 + m);
+      heureActuelleFormatee =
         String(h).padStart(2, "0") +
         ":" +
         String(m).padStart(2, "0") +
@@ -26,6 +39,27 @@ function NextPrayer({ horaires }) {
     };
   }, []);
 
+  if (horaires !== null) {
+    heuresPrieres = nomsPrieres.map((nomPreires) => ({
+      nom: nomPreires,
+      heure: horaires[nomPreires] + ":00",
+    }));
+  }
+
+  let prochianePriere = heuresPrieres.find((obj) => {
+    const [heures, minutes] = obj.heure.split(":").map(Number);
+    const minutesPriere = heures * 60 + minutes;
+    return minutesPriere > minutesActuelle;
+  });
+
+  if (horaires === null) {
+    prochianePriere = "Chargement...";
+  } else if (prochianePriere === undefined) {
+    prochianePriere = nomsPrieres[0];
+  } else {
+    prochianePriere = prochianePriere.nom;
+  }
+
   return (
     <>
       <div className="next-prayer-card">
@@ -38,7 +72,7 @@ function NextPrayer({ horaires }) {
           </div> */}
           <div className="next-prayer">
             <p>Prochaine prière :</p>
-            <h3>Test</h3>
+            <h3>{prochianePriere}</h3>
           </div>
           <div className="live-time">
             <Clock />
