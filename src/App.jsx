@@ -2,11 +2,13 @@ import { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
 import PrayerTimes from "./components/PrayerTimes";
 import NextPrayer from "./components/NextPrayer";
+import ErreurAPI from "./components/ErreurAPI";
 
 function App() {
   const [horaires, setHoraires] = useState(null);
   const [dateHijri, setDateHijri] = useState(null);
   const [dateGreg, setDateGreg] = useState(null);
+  const [erreur, setErreur] = useState(false);
 
   const dateURL = new Date()
     .toLocaleDateString("fr-FR", {
@@ -18,33 +20,41 @@ function App() {
 
   const url = `https://api.aladhan.com/v1/timingsByCity/${dateURL}?city=Souidania&country=Algeria&method=19`;
 
-  useEffect(() => {
-    async function recupererDonnees() {
-      try {
-        const reponse = await fetch(url);
+  async function recupererDonnees() {
+    try {
+      const reponse = await fetch(url);
 
-        if (!reponse.ok) {
-          throw new Error("Impossible de récupérer les données");
-        }
-
-        const donnees = await reponse.json();
-
-        setHoraires(donnees.data.timings);
-        setDateHijri(donnees.data.date.hijri);
-        setDateGreg(donnees.data.date.gregorian);
-      } catch (erreur) {
-        console.error("Une erreur est survenue :", erreur);
+      if (!reponse.ok) {
+        throw new Error("Erreur serveur: " + reponse.status);
       }
-    }
 
+      const donnees = await reponse.json();
+
+      setHoraires(donnees.data.timings);
+      setDateHijri(donnees.data.date.hijri);
+      setDateGreg(donnees.data.date.gregorian);
+    } catch (erreur) {
+      console.error("Une erreur est survenue :", erreur);
+      setErreur(true);
+    }
+  }
+
+  useEffect(() => {
     recupererDonnees();
   }, []);
 
   return (
     <>
       <Navbar dateHijri={dateHijri} dateGreg={dateGreg} />
-      <NextPrayer horaires={horaires} />
-      <PrayerTimes horaires={horaires} />
+
+      {erreur ? (
+        <ErreurAPI onRetry={recupererDonnees} />
+      ) : (
+        <>
+          <NextPrayer horaires={horaires} />
+          <PrayerTimes horaires={horaires} />
+        </>
+      )}
     </>
   );
 }

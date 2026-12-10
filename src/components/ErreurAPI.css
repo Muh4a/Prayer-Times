@@ -1,0 +1,90 @@
+
+.erreur-api {
+  min-height: 75vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 25px;
+}
+
+.erreur-api-card {
+  width: 100%;
+  max-width: 480px;
+  padding: 40px 30px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.75);
+  border: 1px solid rgba(255, 255, 255, 0.6);
+  border-radius: 20px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.06);
+}
+
+.erreur-api-icon {
+  width: 85px;
+  height: 85px;
+  margin: 0 auto 22px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border-radius: 50%;
+  background: #e7edf3;
+  color: #526b82;
+}
+
+.erreur-api-code {
+  display: inline-block;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 1.5px;
+  color: #75899c;
+  margin-bottom: 12px;
+}
+
+.erreur-api-card h2 {
+  font-size: 23px;
+  font-weight: 700;
+  color: #263b50;
+  margin-bottom: 15px;
+}
+
+.erreur-api-card p {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #647587;
+  margin-bottom: 12px;
+}
+
+.erreur-api-card .erreur-api-info {
+  font-size: 13px;
+  color: #8998a6;
+}
+
+.erreur-api-card button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 15px;
+  padding: 12px 25px;
+  border: none;
+  border-radius: 10px;
+  background: #526f89;
+  color: white;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.erreur-api-card button:hover {
+  background: #3d596f;
+}
+
+@media (max-width: 576px) {
+  .erreur-api-card {
+    padding: 30px 20px;
+  }
+
+  .erreur-api-card h2 {
+    font-size: 20px;
+  }
+}
