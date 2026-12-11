@@ -1,14 +1,15 @@
 import { useState, useEffect } from "react";
 import Navbar from "./components/Navbar";
-import PrayerTimes from "./components/PrayerTimes";
 import NextPrayer from "./components/NextPrayer";
 import ErreurAPI from "./components/ErreurAPI";
+import PrayersList from "./components/PrayersList";
 
 function App() {
   const [horaires, setHoraires] = useState(null);
   const [dateHijri, setDateHijri] = useState(null);
   const [dateGreg, setDateGreg] = useState(null);
   const [erreur, setErreur] = useState(false);
+  const [prochainePriere, setProchainePriere] = useState("");
 
   const dateURL = new Date()
     .toLocaleDateString("fr-FR", {
@@ -33,7 +34,6 @@ function App() {
       setHoraires(donnees.data.timings);
       setDateHijri(donnees.data.date.hijri);
       setDateGreg(donnees.data.date.gregorian);
-
     } catch (erreur) {
       console.error("Une erreur est survenue :", erreur);
       setErreur(true);
@@ -51,8 +51,12 @@ function App() {
         <ErreurAPI onRetry={recupererDonnees} />
       ) : (
         <>
-          <NextPrayer horaires={horaires} />
-          <PrayerTimes horaires={horaires} />
+          <NextPrayer
+            horaires={horaires}
+            setProchainePriere={setProchainePriere}
+          />
+
+          <PrayersList horaires={horaires} prochainePriere={prochainePriere} />
         </>
       )}
     </>

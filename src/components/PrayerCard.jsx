@@ -1,11 +1,10 @@
 import React from "react";
 import "./PrayerCard.css";
 
-
-function PrayerCard({ icon, nom, heure }) {
+function PrayerCard({ icon, nom, heure, prochainePriere }) {
   return (
     <>
-      <div className="prayer-card">
+      <div className={`prayer-card ${nom === prochainePriere ? "active" : ""}`}>
         <div className="prayer-card-container">
           <img src={icon} alt={`Icône ${nom}`} />
           <p className="card-title">{nom}</p>

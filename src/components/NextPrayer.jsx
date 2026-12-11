@@ -1,8 +1,9 @@
 import React, { useState, useEffect } from "react";
 import "./NextPrayer.css";
 import { Clock } from "iconoir-react";
+import PrayerCard from "./PrayerCard";
 
-function NextPrayer({ horaires }) {
+function NextPrayer({ horaires, setProchainePriere }) {
   let heure = new Date();
   let h = heure.getHours();
   let m = heure.getMinutes();
@@ -59,6 +60,9 @@ function NextPrayer({ horaires }) {
   } else {
     prochainePriere = prochainePriere.nom;
   }
+  useEffect(() => {
+    setProchainePriere(prochainePriere);
+  }, [prochainePriere, setProchainePriere]);
 
   return (
     <>

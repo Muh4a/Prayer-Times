@@ -15,3 +15,7 @@
     grid-template-columns: repeat(2, 1fr);
   }
 }
+
+.prayers-list.active {
+  background-color: black;
+}
