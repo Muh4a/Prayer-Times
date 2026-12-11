@@ -46,18 +46,18 @@ function NextPrayer({ horaires }) {
     }));
   }
 
-  let prochianePriere = heuresPrieres.find((obj) => {
+  let prochainePriere = heuresPrieres.find((obj) => {
     const [heures, minutes] = obj.heure.split(":").map(Number);
     const minutesPriere = heures * 60 + minutes;
     return minutesPriere > minutesActuelle;
   });
 
   if (horaires === null) {
-    prochianePriere = "Chargement...";
-  } else if (prochianePriere === undefined) {
-    prochianePriere = nomsPrieres[0];
+    prochainePriere = "Chargement...";
+  } else if (prochainePriere === undefined) {
+    prochainePriere = nomsPrieres[0];
   } else {
-    prochianePriere = prochianePriere.nom;
+    prochainePriere = prochainePriere.nom;
   }
 
   return (
@@ -72,7 +72,7 @@ function NextPrayer({ horaires }) {
           </div> */}
           <div className="next-prayer">
             <p>Prochaine prière :</p>
-            <h3>{prochianePriere}</h3>
+            <h3>{prochainePriere}</h3>
           </div>
           <div className="live-time">
             <Clock />

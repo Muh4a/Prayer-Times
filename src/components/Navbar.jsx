@@ -1,7 +1,6 @@
 import React from "react";
 import "./Navbar.css";
-import { MapPin } from "iconoir-react";
-import { Calendar } from "iconoir-react";
+import { MapPin, Calendar, NavArrowDown } from "iconoir-react";
 
 function Navbar({ dateHijri, dateGreg }) {
   const dateHijriFormatee = dateHijri
