@@ -62,21 +62,43 @@ http://localhost:5173
 ## 📁 Structure du projet
 
 ```text
-muh4a-prayer-times/
-├── public/
-│   └── Images/
-├── src/
-│   ├── components/
-│   │   ├── Navbar/
-│   │   ├── PrayerCard/
-│   │   └── ...
-│   ├── App.jsx
-│   ├── main.jsx
-│   └── ...
+📁Temps de prières
+├── 📁public
+│    ├── 📁Images
+│    │    ├── Arriere_plan_mosquee.jpg
+│    │    ├── contrast.png
+│    │    ├── Logo site.png
+│    │    ├── moon.png
+│    │    ├── Mosquée bleue minimaliste sous croissant crescent.png
+│    │    ├── Mosquée paisible au lever du jour.png
+│    │    ├── sun.png
+│    │    ├── sunrise.png
+│    │    └── sunset.png
+│    └── 📁Maquette
+│         └── Maquette Horaire de Prières.png
+├── 📁src
+│    ├── 📁assets
+│    │    └── 📁Data
+│    │         └── PrayerCardData.js
+│    ├── 📁components
+│    │    ├── ErreurAPI.css
+│    │    ├── ErreurAPI.jsx
+│    │    ├── Navbar.css
+│    │    ├── Navbar.jsx
+│    │    ├── NextPrayer.css
+│    │    ├── NextPrayer.jsx
+│    │    ├── PrayerCard.css
+│    │    ├── PrayerCard.jsx
+│    │    ├── PrayersList.css
+│    │    ├── PrayersList.jsx
+│    │    ├── PrayerTimes.jsx
+│    ├── App.jsx
+│    ├── index.css
+│    └── main.jsx
 ├── index.html
 ├── package.json
-├── vite.config.js
-└── README.md
+├── README.md
+└── vite.config.js
 ```
 
 ## 🌐 API
