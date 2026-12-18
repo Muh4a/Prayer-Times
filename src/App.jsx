@@ -119,6 +119,7 @@ function App() {
         onLocationChange={setLocalisation}
         langue={langue}
         setLangue={setLangue}
+        timezone={localisation.timezone}
       />
 
       {erreur ? (

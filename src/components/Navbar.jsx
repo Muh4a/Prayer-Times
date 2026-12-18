@@ -1,6 +1,6 @@
-import React from "react";
+import React, { useState, useEffect } from "react";
 import "./Navbar.css";
-import { MapPin, Calendar } from "iconoir-react";
+import { MapPin, Calendar, Clock } from "iconoir-react";
 import LocationSelector from "./LocationSelector";
 
 function Navbar({
@@ -10,6 +10,7 @@ function Navbar({
   onLocationChange,
   langue,
   setLangue,
+  timezone,
 }) {
   const dateHijriFormatee = dateHijri
     ? `${dateHijri.day} ${langue === "ar" ? dateHijri.month.ar : dateHijri.month.en} ${dateHijri.year}`
@@ -33,12 +34,28 @@ function Navbar({
   ];
 
   const dateGregFormatee = dateGreg
-  ? langue === "ar"
-    ? `${dateGreg.day} ${moisGregoriensAr[Number(dateGreg.month.number) - 1]} ${dateGreg.year}`
-    : `${dateGreg.day} ${dateGreg.month.en} ${dateGreg.year}`
-  : langue === "ar"
-    ? "جارٍ التحميل..."
-    : "Chargement...";
+    ? langue === "ar"
+      ? `${dateGreg.day} ${moisGregoriensAr[Number(dateGreg.month.number) - 1]} ${dateGreg.year}`
+      : `${dateGreg.day} ${dateGreg.month.en} ${dateGreg.year}`
+    : langue === "ar"
+      ? "جارٍ التحميل..."
+      : "Chargement...";
+
+  const [heureActuelle, setHeureActuelle] = useState(new Date());
+  useEffect(() => {
+    const intervalle = setInterval(() => {
+      setHeureActuelle(new Date());
+    }, 1000);
+
+    return () => clearInterval(intervalle);
+  }, []);
+  const fuseauHoraire = timezone || "Africa/Algiers";
+  const heureActuelleFormatee = new Intl.DateTimeFormat("fr-FR", {
+    timeZone: fuseauHoraire,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).format(heureActuelle);
 
   return (
     <nav className="navbar">
@@ -76,6 +93,11 @@ function Navbar({
             <Calendar />
             {langue === "ar" ? "التاريخ الميلادي :" : "Date grégorienne :"}{" "}
             {dateGregFormatee}
+          </p>
+          <p className="date-line">
+            <Clock />
+            {langue === "ar" ? "الوقت الحالي : " : "Heure actuelle : "}
+            {heureActuelleFormatee}
           </p>
         </div>
 

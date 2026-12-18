@@ -1,12 +1,12 @@
 import React, { useState, useEffect } from "react";
 import "./NextPrayer.css";
-import { Clock } from "iconoir-react";
-import PrayerCard from "./PrayerCard";
+import { Timer } from "iconoir-react";
 
 function NextPrayer({ horaires, setProchainePriere, timezone, langue }) {
   const [heureActuelle, setHeureActuelle] = useState(new Date());
 
   const nomsPrieres = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+
   const nomsPrieresAr = {
     Fajr: "الفجر",
     Dhuhr: "الظهر",
@@ -14,6 +14,8 @@ function NextPrayer({ horaires, setProchainePriere, timezone, langue }) {
     Maghrib: "المغرب",
     Isha: "العشاء",
   };
+
+  // Actualiser l'heure chaque seconde
   useEffect(() => {
     const intervalle = setInterval(() => {
       setHeureActuelle(new Date());
@@ -24,23 +26,16 @@ function NextPrayer({ horaires, setProchainePriere, timezone, langue }) {
 
   const fuseauHoraire = timezone || "Africa/Algiers";
 
-  const heureActuelleFormatee = new Intl.DateTimeFormat("fr-FR", {
-    timeZone: fuseauHoraire,
-    hour: "2-digit",
-    minute: "2-digit",
-    second: "2-digit",
-  }).format(heureActuelle);
-
   const heureLocale = new Intl.DateTimeFormat("fr-FR", {
     timeZone: fuseauHoraire,
     hour: "2-digit",
     minute: "2-digit",
+    second: "2-digit",
     hourCycle: "h23",
   }).format(heureActuelle);
 
-  const [h, m] = heureLocale.split(":").map(Number);
-
-  const minutesActuelle = h * 60 + m;
+  const [h, m, s] = heureLocale.split(":").map(Number);
+  const secondesActuelles = h * 3600 + m * 60 + s;
 
   let heuresPrieres = [];
 
@@ -53,10 +48,9 @@ function NextPrayer({ horaires, setProchainePriere, timezone, langue }) {
 
   let prochainePriere = heuresPrieres.find((obj) => {
     const [heures, minutes] = obj.heure.split(":").map(Number);
+    const secondesPriere = heures * 3600 + minutes * 60;
 
-    const minutesPriere = heures * 60 + minutes;
-
-    return minutesPriere > minutesActuelle;
+    return secondesPriere > secondesActuelles;
   });
 
   if (horaires === null) {
@@ -67,21 +61,36 @@ function NextPrayer({ horaires, setProchainePriere, timezone, langue }) {
     prochainePriere = prochainePriere.nom;
   }
 
-  // Transmettre la prochaine prière à App
   useEffect(() => {
     setProchainePriere(prochainePriere);
   }, [prochainePriere, setProchainePriere]);
 
+  let tempsRestant = "";
+
+  if (horaires !== null) {
+    const heureProchaine = horaires[prochainePriere];
+
+    if (heureProchaine) {
+      const [heures, minutes] = heureProchaine.split(":").map(Number);
+
+      let secondesPriere = heures * 3600 + minutes * 60;
+      let difference = secondesPriere - secondesActuelles;
+
+      if (difference <= 0) {
+        difference += 24 * 3600;
+      }
+
+      const hRestantes = Math.floor(difference / 3600);
+      const mRestantes = Math.floor((difference % 3600) / 60);
+      const sRestantes = difference % 60;
+
+      tempsRestant = `${String(hRestantes).padStart(2, "0")}:${String(mRestantes).padStart(2, "0")}:${String(sRestantes).padStart(2, "0")}`;
+    }
+  }
+
   return (
     <div className="next-prayer-card">
       <div className="next-prayer-container">
-        {/* <div className="mosquee-icon">
-          <img
-            src="/Images/Mosquée bleue minimaliste sous croissant crescent.png"
-            alt=""
-          />
-        </div> */}
-
         <div className={`next-prayer ${langue === "ar" ? "arabic" : ""}`}>
           <p>{langue === "ar" ? "الصلاة القادمة :" : "Prochaine prière :"}</p>
 
@@ -92,9 +101,9 @@ function NextPrayer({ horaires, setProchainePriere, timezone, langue }) {
           </h3>
         </div>
 
-        <div className="live-time">
-          <Clock />
-          <p>{heureActuelleFormatee}</p>
+        <div className="next-prayer-timer">
+          <Timer />
+          <p>{tempsRestant || "--:--:--"}</p>
         </div>
       </div>
     </div>

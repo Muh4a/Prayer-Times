@@ -56,7 +56,7 @@
 .next-prayer.arabic h3 {
   line-height: 1.4;
 }
-.live-time {
+.next-prayer-timer {
   background-color: #24282e6e;
   padding: 10px 30px 10px 30px;
   border-radius: 50px;
@@ -67,10 +67,10 @@
   font-size: 30px;
   font-weight: 600;
 }
-.live-time p {
+.next-prayer-timer p {
   justify-self: center;
 }
-.live-time svg {
+.next-prayer-timer svg {
   justify-self: end;
   font-size: 25px;
 }
