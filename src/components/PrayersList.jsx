@@ -3,7 +3,7 @@ import PrayerCard from "./PrayerCard";
 import PrayerCardData from "../assets/Data/PrayerCardData";
 import "./PrayersList.css";
 
-function PrayersList({ horaires, prochainePriere }) {
+function PrayersList({ horaires, prochainePriere, langue }) {
   const cartes = PrayerCardData.map((elt) => ({
     ...elt,
     heure: horaires
@@ -14,7 +14,12 @@ function PrayersList({ horaires, prochainePriere }) {
   return (
     <div className="prayers-list">
       {cartes.map((elt) => (
-        <PrayerCard key={elt.id} {...elt} prochainePriere={prochainePriere} />
+        <PrayerCard
+          key={elt.id}
+          {...elt}
+          prochainePriere={prochainePriere}
+          langue={langue}
+        />
       ))}
     </div>
   );

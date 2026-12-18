@@ -1,0 +1,96 @@
+.location-selector {
+  position: relative;
+}
+
+.location-trigger {
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  color: inherit;
+}
+
+.location-dropdown {
+  position: absolute;
+  top: calc(100% + 15px);
+  left: 0;
+  width: 300px;
+  padding: 15px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.12);
+  z-index: 1000;
+}
+
+.location-current,
+.location-result {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: none;
+  background: transparent;
+  padding: 12px 8px;
+  cursor: pointer;
+  text-align: left;
+  color: #333;
+  border-radius: 8px;
+}
+
+.location-current:hover,
+.location-result:hover {
+  background: #f1f4f7;
+}
+
+.location-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px;
+  margin: 10px 0;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+}
+
+.location-search input {
+  width: 100%;
+  border: none;
+  outline: none;
+}
+
+.location-result span {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.location-result small {
+  color: #888;
+}
+
+.location-message,
+.location-error {
+  font-size: 13px;
+  padding: 8px;
+  margin: 0;
+  color: #777;
+}
+
+.location-error {
+  color: #dc3545;
+}
+
+.location-dropdown {
+  direction: ltr;
+}
+
+.location-dropdown .arabic {
+  direction: rtl;
+  text-align: right;
+  line-height: 1.4;
+}
+
+.location-dropdown input.arabic {
+  font-family: var(--font-ar);
+}

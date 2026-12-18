@@ -42,7 +42,20 @@
   font-size: 40px;
   margin: 0;
 }
+.next-prayer.arabic {
+  direction: rtl;
+  text-align: center;
+  font-family: var(--font-ar);
+  line-height: 1.4;
+}
 
+.next-prayer.arabic p {
+  line-height: 1.4;
+}
+
+.next-prayer.arabic h3 {
+  line-height: 1.4;
+}
 .live-time {
   background-color: #24282e6e;
   padding: 10px 30px 10px 30px;

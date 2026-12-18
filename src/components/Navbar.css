@@ -11,6 +11,7 @@
   display: grid;
   grid-template-columns: 1fr 1fr 1fr;
   align-items: center;
+  direction: ltr;
 }
 
 .location-icon {
@@ -28,6 +29,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
+  direction: ltr;
 }
 .location-position-text {
   font-size: 14px;
@@ -35,11 +37,33 @@
 .location-position {
   font-weight: 600;
 }
+.location-selector {
+  display: flex;
+  align-items: center;
+  align-self: center;
+}
+
+.location-trigger {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
 
 .date {
   font-size: 15px;
   justify-self: center;
   text-align: center;
+  direction: ltr;
+}
+.date-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  direction: ltr;
 }
 
 .date svg {
@@ -55,6 +79,7 @@
   padding: 4px;
   background-color: #c8d4e9;
   border-radius: 8px;
+  direction: ltr;
 }
 
 .langue-btn {

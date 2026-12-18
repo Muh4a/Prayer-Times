@@ -3,88 +3,101 @@ import "./NextPrayer.css";
 import { Clock } from "iconoir-react";
 import PrayerCard from "./PrayerCard";
 
-function NextPrayer({ horaires, setProchainePriere }) {
-  let heure = new Date();
-  let h = heure.getHours();
-  let m = heure.getMinutes();
-  let s = heure.getSeconds();
-  let heureActuelleFormatee =
-    String(h).padStart(2, "0") +
-    ":" +
-    String(m).padStart(2, "0") +
-    ":" +
-    String(s).padStart(2, "0");
-  const [heureActuelle, setHeureActuelle] = useState(heureActuelleFormatee);
-  const [minutesActuelle, setMinutesActuelle] = useState(h * 60 + m);
-  const nomsPrieres = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
-  let heuresPrieres = [];
+function NextPrayer({ horaires, setProchainePriere, timezone, langue }) {
+  const [heureActuelle, setHeureActuelle] = useState(new Date());
 
+  const nomsPrieres = ["Fajr", "Dhuhr", "Asr", "Maghrib", "Isha"];
+  const nomsPrieresAr = {
+    Fajr: "الفجر",
+    Dhuhr: "الظهر",
+    Asr: "العصر",
+    Maghrib: "المغرب",
+    Isha: "العشاء",
+  };
   useEffect(() => {
     const intervalle = setInterval(() => {
-      heure = new Date();
-      h = heure.getHours();
-      m = heure.getMinutes();
-      s = heure.getSeconds();
-      setMinutesActuelle(h * 60 + m);
-      heureActuelleFormatee =
-        String(h).padStart(2, "0") +
-        ":" +
-        String(m).padStart(2, "0") +
-        ":" +
-        String(s).padStart(2, "0");
-      setHeureActuelle(heureActuelleFormatee);
+      setHeureActuelle(new Date());
     }, 1000);
 
-    return () => {
-      clearInterval(intervalle);
-    };
+    return () => clearInterval(intervalle);
   }, []);
 
+  const fuseauHoraire = timezone || "Africa/Algiers";
+
+  const heureActuelleFormatee = new Intl.DateTimeFormat("fr-FR", {
+    timeZone: fuseauHoraire,
+    hour: "2-digit",
+    minute: "2-digit",
+    second: "2-digit",
+  }).format(heureActuelle);
+
+  const heureLocale = new Intl.DateTimeFormat("fr-FR", {
+    timeZone: fuseauHoraire,
+    hour: "2-digit",
+    minute: "2-digit",
+    hourCycle: "h23",
+  }).format(heureActuelle);
+
+  const [h, m] = heureLocale.split(":").map(Number);
+
+  const minutesActuelle = h * 60 + m;
+
+  let heuresPrieres = [];
+
   if (horaires !== null) {
-    heuresPrieres = nomsPrieres.map((nomPreires) => ({
-      nom: nomPreires,
-      heure: horaires[nomPreires] + ":00",
+    heuresPrieres = nomsPrieres.map((nomPriere) => ({
+      nom: nomPriere,
+      heure: horaires[nomPriere] + ":00",
     }));
   }
 
   let prochainePriere = heuresPrieres.find((obj) => {
     const [heures, minutes] = obj.heure.split(":").map(Number);
+
     const minutesPriere = heures * 60 + minutes;
+
     return minutesPriere > minutesActuelle;
   });
 
   if (horaires === null) {
-    prochainePriere = "Chargement...";
+    prochainePriere = langue === "ar" ? "جارٍ التحميل..." : "Chargement...";
   } else if (prochainePriere === undefined) {
     prochainePriere = nomsPrieres[0];
   } else {
     prochainePriere = prochainePriere.nom;
   }
+
+  // Transmettre la prochaine prière à App
   useEffect(() => {
     setProchainePriere(prochainePriere);
   }, [prochainePriere, setProchainePriere]);
 
   return (
-    <>
-      <div className="next-prayer-card">
-        <div className="next-prayer-container">
-          {/* <div className="mosquee-icon">
-            <img
-              src="/Images/Mosquée bleue minimaliste sous croissant crescent.png"
-              alt=""
-            />
-          </div> */}
-          <div className="next-prayer">
-            <p>Prochaine prière :</p>
-            <h3>{prochainePriere}</h3>
-          </div>
-          <div className="live-time">
-            <Clock />
-            <p>{heureActuelle}</p>
-          </div>
+    <div className="next-prayer-card">
+      <div className="next-prayer-container">
+        {/* <div className="mosquee-icon">
+          <img
+            src="/Images/Mosquée bleue minimaliste sous croissant crescent.png"
+            alt=""
+          />
+        </div> */}
+
+        <div className={`next-prayer ${langue === "ar" ? "arabic" : ""}`}>
+          <p>{langue === "ar" ? "الصلاة القادمة :" : "Prochaine prière :"}</p>
+
+          <h3>
+            {langue === "ar"
+              ? nomsPrieresAr[prochainePriere] || prochainePriere
+              : prochainePriere}
+          </h3>
+        </div>
+
+        <div className="live-time">
+          <Clock />
+          <p>{heureActuelleFormatee}</p>
         </div>
       </div>
-    </>
+    </div>
   );
 }
 

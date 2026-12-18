@@ -58,3 +58,11 @@ body {
     font-size: 32px;
   }
 }
+
+.arabic {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-ar);
+  line-height: 1.4;
+  unicode-bidi: isolate;
+}
