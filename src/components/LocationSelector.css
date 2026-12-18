@@ -94,3 +94,45 @@
 .location-dropdown input.arabic {
   font-family: var(--font-ar);
 }
+
+@media screen and (max-width: 600px) {
+  .location-selector {
+    position: static;
+  }
+
+  .location-dropdown {
+    position: fixed;
+    top: 140px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(100vw - 30px);
+    max-width: 350px;
+    max-height: calc(100dvh - 160px);
+    overflow-y: auto;
+    padding: 15px;
+    box-sizing: border-box;
+    z-index: 1050;
+  }
+
+  .location-current,
+  .location-result {
+    padding: 10px 6px;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .location-search {
+    padding: 8px;
+    gap: 6px;
+  }
+
+  .location-search input {
+    min-width: 0;
+    font-size: 13px;
+  }
+
+  .location-message,
+  .location-error {
+    font-size: 12px;
+  }
+}
