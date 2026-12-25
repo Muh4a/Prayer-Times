@@ -1,7 +1,6 @@
 @import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Noto+Sans+Arabic:wght@100..900&display=swap");
 
 :root {
-  /* --background-principal: #f7f8ff; */
   --background-principal: #b2c3d56a;
   --cartes-et-surfaces: #ffffff;
   --bleu-principal: #347fe5;
@@ -26,22 +25,83 @@
 * {
   box-sizing: border-box;
   margin: 0;
-  padding: 0px;
+  padding: 0;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
 }
 
 body {
-  font-family: "Manrope", sans-serif;
+  font-family: var(--font-fr);
   background: var(--background-principal);
-  margin: 10px 20px 0px 20px;
+  margin: 0;
+  overflow: hidden;
 }
 
-@media screen and (max-width: 600px) {
-  body {
-    margin: 10px 12px 0;
+/* Layout principal */
+.app-layout {
+  height: 100vh;
+  height: 100dvh;
+
+  display: grid;
+  grid-template-rows: auto minmax(220px, 1fr) auto;
+
+  gap: clamp(12px, 2vh, 24px);
+  padding: clamp(12px, 1.25vw, 24px);
+
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* Heure en direct */
+.live-time {
+  font-size: 22px;
+  padding: 8px 16px;
+  gap: 10px;
+  max-width: 100%;
+  align-items: center;
+}
+
+/* Arabe */
+.arabic {
+  direction: rtl;
+  text-align: right;
+  font-family: var(--font-ar);
+  line-height: 1.4;
+  unicode-bidi: isolate;
+}
+
+/* Téléphones et tablettes */
+@media screen and (max-width: 768px) {
+  html,
+  body,
+  #root {
+    height: auto;
+    min-height: 100%;
   }
-}
 
-@media screen and (max-width: 600px) {
+  body {
+    margin: 0;
+    overflow-x: hidden;
+    overflow-y: auto;
+  }
+
+  .app-layout {
+    height: auto;
+    min-height: 100dvh;
+
+    grid-template-rows: auto auto auto;
+
+    gap: 16px;
+    padding: 12px;
+
+    overflow: visible;
+  }
+
   .live-time {
     font-size: 22px;
     padding: 8px 16px;
@@ -57,43 +117,4 @@ body {
   .next-prayer h3 {
     font-size: 32px;
   }
-}
-
-.arabic {
-  direction: rtl;
-  text-align: right;
-  font-family: var(--font-ar);
-  line-height: 1.4;
-  unicode-bidi: isolate;
-}
-
-html,
-body,
-#root {
-  width: 100%;
-  height: 100%;
-  margin: 0;
-}
-
-body {
-  overflow: hidden;
-}
-
-.app-layout {
-  height: 100vh;
-  height: 100dvh;
-
-  display: grid;
-
-  grid-template-rows:
-    auto
-    minmax(220px, 1fr)
-    auto;
-
-  gap: clamp(12px, 2vh, 24px);
-
-  padding: clamp(12px, 1.25vw, 24px);
-
-  box-sizing: border-box;
-  overflow: hidden;
 }
