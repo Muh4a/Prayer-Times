@@ -1,7 +1,7 @@
 .prayer-card {
   background: var(--bleu-clair);
   border-radius: 24px;
-  margin-bottom: 20px;
+  margin-top: auto;
   padding: 15px 0;
 }
 

@@ -111,7 +111,7 @@ function App() {
   }, [localisation]);
 
   return (
-    <>
+    <main className="app-layout">
       <Navbar
         dateHijri={dateHijri}
         dateGreg={dateGreg}
@@ -140,7 +140,7 @@ function App() {
           />
         </>
       )}
-    </>
+    </main>
   );
 }
 
